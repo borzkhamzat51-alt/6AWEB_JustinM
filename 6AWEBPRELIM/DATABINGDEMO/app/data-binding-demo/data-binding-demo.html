@@ -1,0 +1,70 @@
+
+<div class="dbz-container">
+
+  <header class="dbz-header">
+    <h1 class="dbz-title">{{ title }}</h1>
+    <h3 class="dbz-subtitle">{{ description }}</h3>
+  </header>
+
+  <div class="character-section">
+    <img 
+      [src]="characterImage" 
+      [width]="width" 
+      [height]="height" 
+      [alt]="altText"
+      [class.super-saiyan]="isSuperSaiyan"
+      [class.powering-up]="isPoweringUp"
+      class="character-image">
+  </div>
+
+  <div class="power-info">
+    <p [style.color]="textColor" [style.border-color]="borderColor" class="energy-text">
+      ⚡ Kamehameha Energy Charging! ⚡
+    </p>
+  </div>
+
+  <div class="transformation-section">
+    <p [class.super-saiyan-glow]="isSuperSaiyan" class="transformation-text">
+      {{ isSuperSaiyan ? 'Super Saiyan Mode Activated!' : 'Base Form' }}
+    </p>
+  </div>
+
+  <div class="character-form">
+    <input 
+      [(ngModel)]="characterName" 
+      placeholder="Enter your fighter name"
+      class="dbz-input">
+    <p class="welcome-message">Welcome, {{ characterName }}! Your power level awaits!</p>
+  </div>
+
+  <div class="power-controls">
+    <button (click)="increasePower()" class="power-btn increase-power">
+      💥 Power Up! 💥
+    </button>
+    
+    <button (click)="decreasePower()" class="power-btn decrease-power">
+      🔻 Power Down 🔻
+    </button>
+    
+    <button (click)="transform()" class="power-btn transform-btn">
+      {{ isSuperSaiyan ? '🔙 Return to Base' : '✨ Transform!' }}
+    </button>
+  </div>
+
+  <div class="power-display">
+    <p [style.color]="getPowerLevelColor()" class="power-level">
+      Power Level: {{ powerLevel | number:'1.0-0' }}
+    </p>
+    <div class="power-bar-container">
+      <div 
+        [style.width]="(powerLevel / maxPowerLevel * 100) + '%'"
+        [style.background]="getPowerLevelColor()"
+        class="power-bar">
+      </div>
+    </div>
+  </div>
+
+  <footer class="dbz-footer">
+    <p class="quote">"Power comes in response to a need, not a desire." - Goku</p>
+  </footer>
+</div>
